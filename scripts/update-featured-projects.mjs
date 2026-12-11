@@ -55,13 +55,18 @@ function cleanDescription(description) {
   return (description || "Open source project")
     .replace(/\s+/g, " ")
     .trim()
-    .replace(/\|/g, "\\|");
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/[\\|]/g, "\\$&");
 }
 
 export function renderProjects(repos) {
-  const rows = repos.map((repo) =>
-    `| [**${repo.name}**](${repo.html_url}) | ${cleanDescription(repo.description)} |`
-  );
+  const rows = repos.map((repo) => {
+    const duplicate = repos.some((other) =>
+      other !== repo && other.name.toLowerCase() === repo.name.toLowerCase()
+    );
+    const label = (duplicate ? repo.full_name : repo.name).replace(/_/g, "\\_");
+    return `| [**${label}**](${repo.html_url}) | ${cleanDescription(repo.description)} |`;
+  });
   return ["| Project | What it does |", "| --- | --- |", ...rows].join("\n");
 }
 

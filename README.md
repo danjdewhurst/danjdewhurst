@@ -1,4 +1,4 @@
-![A paper boat sails towards a lighthouse at dusk](assets/coast.svg)
+![A paper boat and a lighthouse at dusk](assets/coast.svg)
 
 # Daniel Dewhurst
 

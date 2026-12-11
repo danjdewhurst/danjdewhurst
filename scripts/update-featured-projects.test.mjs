@@ -88,3 +88,14 @@ test("refreshes only the project table and keeps each description in one cell", 
   ].join("\n"));
   assert.equal(replaceFeaturedProjects(updated, table), updated);
 });
+
+test("qualifies duplicate names and keeps Markdown punctuation literal", () => {
+  const table = renderProjects([
+    repo("forjd/Notes"),
+    repo("danjdewhurst/notes"),
+    repo("forjd/_tools_", { description: "CLI — a \\| b" }),
+  ]);
+  assert.ok(table.includes("[**forjd/Notes**]"));
+  assert.ok(table.includes("[**danjdewhurst/notes**]"));
+  assert.ok(table.includes(String.raw`[**\_tools\_**](https://github.com/forjd/_tools_) | CLI - a \\\| b |`));
+});
