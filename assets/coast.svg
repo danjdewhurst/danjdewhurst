@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 240" width="1200" height="240">
+  <title>A paper boat off the coast at dusk</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#142342"/>
+      <stop offset=".5" stop-color="#595282"/>
+      <stop offset=".82" stop-color="#e28585"/>
+      <stop offset="1" stop-color="#ffc38c"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#675c89"/>
+      <stop offset=".43" stop-color="#354c75"/>
+      <stop offset="1" stop-color="#102542"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#ffe895" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff4bc" stop-opacity=".65"/>
+    </linearGradient>
+    <path id="star" d="M0-8 1.5-1.5 7 0 1.5 1.5 0 8-1.5 1.5-7 0-1.5-1.5Z"/>
+    <path id="ripple" d="M0 0h35m9 0h7m-30 6h52m-26 6h10m5 0h23" fill="none" stroke-linecap="round"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v162H0z"/>
+  <g fill="#ffefc7">
+    <use xlink:href="#star" transform="translate(314 48) scale(1.6)"/>
+    <use xlink:href="#star" transform="translate(671 69) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(1112 43)"/>
+    <use xlink:href="#star" transform="translate(98 75) scale(.6)"/>
+    <path stroke="#fff3cf" stroke-width="3" stroke-linecap="round" d="M44 23h0m106 14h0m92 31h0m112-44h0m48 44h0m98-31h0m70 46h0m72-54h0m102 12h0m63-13h0m54 20h0m151-21h0m155 45h0"/>
+    <path stroke="#ffeed6" stroke-width="2" stroke-linecap="round" opacity=".75" d="M74 61h0m128-42h0m85 19h0m52 31h0m123-51h0m80 40h0m67-13h0m99-24h0m60 54h0m145-57h0m128 56h0m28-50h0m97 5h0"/>
+    <circle cx="522" cy="141" r="40"/>
+  </g>
+  <path fill="#ffb09a" opacity=".55" d="M0 92h124l31 5h60l45 5H0zm253 30h127l27-4h86l-26 5h-49l-32 3H253zm301 6h97l29 4H536zm379-27h129l35-7h103v11H930z"/>
+  <path fill="#916784" d="M0 114l80 10 67-6 80 20 68-4 109 22 89 6H0zm590 48 91-16 69 2 130-29 54 13 266-33v63z"/>
+  <path fill="#49466d" d="M0 106l70 2 45 11 62 5 29 16 85 6 29 10 59 6H0zm687 56 102-17 16-12 143-9 252-13v51z"/>
+  <path fill="url(#water)" d="M0 161h1200v79H0z"/>
+  <path fill="#ffc793" d="M424 161h181l-80 4 54 2-108 2 44-4zm47 12 94-2-28 4zm22 8 52-4 26 2zm-37 5 67-3 14 2zm50 7 50-3-11 3zm-25 8 50-3-16 3zm24 8 45-2-22 3z"/>
+  <g stroke="#de9dae" opacity=".65" stroke-width="2">
+    <use xlink:href="#ripple" x="201" y="169"/>
+    <use xlink:href="#ripple" x="355" y="179"/>
+    <use xlink:href="#ripple" x="609" y="167"/>
+    <use xlink:href="#ripple" x="722" y="185"/>
+    <use xlink:href="#ripple" x="574" y="203"/>
+    <use xlink:href="#ripple" x="156" y="202"/>
+  </g>
+  <!-- Lighthouse and keeper's cottage -->
+  <path fill="url(#beam)" d="M382 81 948 45v8L382 150Z"/>
+  <path fill="#171f3c" d="M937 54h24v5h-24zm2-11 9-7v-8h2v8l9 7v3h-20z"/>
+  <path fill="#fff3ae" d="M941 46h16v8h-16z"/>
+  <path fill="#ffe0bb" d="M942 59h14l9 72h-34z"/>
+  <path fill="#e46c59" d="M940 75h18l2 15h-22zm-4 32h26l2 15h-30z"/>
+  <path fill="#392e50" d="M952 59h5l9 72h-13zM945 65h3v6h-3zm-2 31h4v7h-4z"/>
+  <path fill="#f6b78e" d="M979 115l11-11 12 11v14h-23z"/>
+  <path fill="#1a213e" d="M977 116l13-14h31l12 14h-31l-12-10-10 10zm24 0h29v14h-29zm-15 2h5v10h-5z"/>
+  <path fill="#ffd47d" d="M1009 118h5v6h-5zm10 0h5v6h-5z"/>
+  <!-- Headlands -->
+  <path fill="#222748" d="M1200 64l-69 27-43 3-46 27-43 5-65-5-53 14-4 19-18 6-12 14-50 8h403z"/>
+  <path fill="#54436a" d="M881 135l53-14 38 4-43 5-22 9-14 29 2-25-18 11zm42 9 12-6-14 30-13 5z"/>
+  <path fill="#101c36" d="M1200 111l-63 6-56 30-52 8-34 30-67 9-13 11-82 12-45 23h412zM0 129l66 7 20 21 60 12 13 16 56 8H0zm0 81 110 9 32 13 87 8H0z"/>
+  <!-- Folded paper -->
+  <path fill="#101f3b" d="M234 213l157-2-47 6h-73z"/>
+  <path fill="#fff3d5" d="M263 191l31 5 22-31 19 30 33-9-23 24h-57z"/>
+  <path fill="#e49882" d="M316 165l5 36 14-6zm-53 26 58 10-33 9z"/>
+  <path fill="#ffcb95" d="M288 210l80-24-23 24z"/>
+</svg>

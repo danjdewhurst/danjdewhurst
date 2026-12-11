@@ -55,20 +55,17 @@ function cleanDescription(description) {
   return (description || "Open source project")
     .replace(/\s+/g, " ")
     .trim()
-    .replace(/[|]/g, "-")
-    .replace(/[\u2013\u2014]/g, "-");
+    .replace(/\|/g, "\\|");
 }
 
-function renderProjects(repos) {
-  return repos
-    .map((repo) => {
-      const description = cleanDescription(repo.description);
-      return `- [\`${repo.full_name}\`](${repo.html_url}) - ${description}`;
-    })
-    .join("\n");
+export function renderProjects(repos) {
+  const rows = repos.map((repo) =>
+    `| [**${repo.name}**](${repo.html_url}) | ${cleanDescription(repo.description)} |`
+  );
+  return ["| Project | What it does |", "| --- | --- |", ...rows].join("\n");
 }
 
-function replaceFeaturedProjects(readme, projectsMarkdown) {
+export function replaceFeaturedProjects(readme, projectsMarkdown) {
   const startIndex = readme.indexOf(START);
   const endIndex = readme.indexOf(END);
 
@@ -78,9 +75,9 @@ function replaceFeaturedProjects(readme, projectsMarkdown) {
 
   return [
     readme.slice(0, startIndex + START.length),
-    "\n",
+    "\n\n",
     projectsMarkdown,
-    "\n",
+    "\n\n",
     readme.slice(endIndex),
   ].join("");
 }

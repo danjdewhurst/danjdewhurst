@@ -1,40 +1,37 @@
-# Hi, I'm Daniel Dewhurst
+![A paper boat sails towards a lighthouse at dusk](assets/coast.svg)
 
-I'm a Lead AI Solutions Engineer at AVRillo in Chester, UK, building a property conveyancing platform from the ground up. Long-time Claude user, recent Codex convert — I work in PHP, TypeScript, Go and Bun, and I build CLI-first tools for AI-assisted development.
+# Daniel Dewhurst
 
-Most of my recent open source work lives under [`Forjd`](https://github.com/forjd): agent skills and CLI tooling.
+**Lead AI Solutions Engineer at AVRillo** · Cheshire, UK
 
-## Flagship: Story Skills
+At work, I’m building a property conveyancing platform from scratch. In my spare time, I write fiction and build command-line tools for AI agents.
 
-[**story-skills**](https://github.com/danjdewhurst/story-skills) — Agent Skills for planning, tracking, and drafting fiction in markdown, with a deterministic continuity engine that catches dead characters walking, payoffs landing before their setups, and unfired Chekhov guns. Installable as a Codex or Claude Code plugin.
+## Story Skills
 
-I dogfood it: [*Pippa and the Borrowed Star*](https://github.com/danjdewhurst/christmas-childrens-story) and [*The Cormorant Tide*](https://github.com/danjdewhurst/the-cormorant-tide) (a murder mystery set in a fictional Sussex harbour town) are complete stories written with it.
+If a character dies in chapter three and walks into a pub in chapter eight, I want to know about it.
 
-## What I build
+I built [**Story Skills**](https://github.com/danjdewhurst/story-skills) to plan and draft fiction in Markdown with Claude Code or Codex. The agent suggests what happens next. Code checks the story for continuity errors and flags loose ends, like a clue that never pays off.
 
-- Agent skills and plugins for Claude Code, Codex, and friends
-- CLI-first utilities for local environments, deployment, notes, and git workflows
-- Local-first apps on Bun, TypeScript, Go, and SQLite
-- Fiction written with AI agents, checked by deterministic tooling
+I used it to finish two stories. You can read both on GitHub.
 
-## Featured projects
+- [**The Cormorant Tide**](https://github.com/danjdewhurst/the-cormorant-tide) · A murder mystery set in a fictional Sussex harbour town.
+- [**Pippa and the Borrowed Star**](https://github.com/danjdewhurst/christmas-childrens-story) · A Christmas story for children.
+
+## Open source
+
+Most of my tools live under [**Forjd**](https://github.com/forjd). I work mainly with PHP, TypeScript, Go and Bun, and I use SQLite for local-first apps.
 
 <!-- featured-projects:start -->
-- [`danjdewhurst/story-skills`](https://github.com/danjdewhurst/story-skills) - Agent Skills for end-to-end story writing in markdown, packaged as Codex and Claude Code plugins.
-- [`forjd/better-writing`](https://github.com/forjd/better-writing) - An agent skill for prose that sounds clear, specific, and human.
-- [`forjd/agenthint`](https://github.com/forjd/agenthint) - Detect AI agent runtimes so CLIs can choose agent-friendly output
-- [`forjd/pi-todo-md`](https://github.com/forjd/pi-todo-md) - Pi extension that gives the agent a structured tool for managing a repo-local TODO.md file.
-- [`forjd/filmlook`](https://github.com/forjd/filmlook) - Rust film-emulation engine with a Tauri desktop app, deterministic CLI, and data-driven JSON recipes.
-- [`forjd/film-chef`](https://github.com/forjd/film-chef) - Native macOS film-emulation photo editor built with SwiftUI and Core Image, driven by editable JSON recipes.
+
+| Project | What it does |
+| --- | --- |
+| [**story-skills**](https://github.com/danjdewhurst/story-skills) | Agent Skills for end-to-end story writing in markdown, packaged as Codex and Claude Code plugins. |
+| [**better-writing**](https://github.com/forjd/better-writing) | An agent skill for prose that sounds clear, specific, and human. |
+| [**agenthint**](https://github.com/forjd/agenthint) | Detect AI agent runtimes so CLIs can choose agent-friendly output |
+| [**pi-todo-md**](https://github.com/forjd/pi-todo-md) | Pi extension that gives the agent a structured tool for managing a repo-local TODO.md file. |
+| [**filmlook**](https://github.com/forjd/filmlook) | Rust film-emulation engine with a Tauri desktop app, deterministic CLI, and data-driven JSON recipes. |
+| [**film-chef**](https://github.com/forjd/film-chef) | Native macOS film-emulation photo editor built with SwiftUI and Core Image, driven by editable JSON recipes. |
+
 <!-- featured-projects:end -->
 
-## Currently interested in
-
-- AI agents for everyday developer workflows
-- Deterministic checks around non-deterministic models
-- Fast, focused CLI tools
-- Local-first software
-
----
-
-More of my work is in my repositories and under the [Forjd](https://github.com/forjd) organization.
+[All my repositories](https://github.com/danjdewhurst?tab=repositories) · [All Forjd repositories](https://github.com/orgs/forjd/repositories)
