@@ -56,7 +56,8 @@ function cleanDescription(description) {
     .replace(/\s+/g, " ")
     .trim()
     .replace(/[\u2013\u2014]/g, "-")
-    .replace(/[\\|]/g, "\\$&");
+    .replace(/\\+(?=\|)/g, (slashes) => slashes.repeat(2))
+    .replace(/\|/g, "\\|");
 }
 
 export function renderProjects(repos) {

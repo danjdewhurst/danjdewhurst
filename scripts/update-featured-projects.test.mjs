@@ -89,7 +89,7 @@ test("refreshes only the project table and keeps each description in one cell", 
   assert.equal(replaceFeaturedProjects(updated, table), updated);
 });
 
-test("qualifies duplicate names and keeps Markdown punctuation literal", () => {
+test("qualifies duplicate names, escapes underscores and handles pipes in descriptions", () => {
   const table = renderProjects([
     repo("forjd/Notes"),
     repo("danjdewhurst/notes"),
@@ -98,4 +98,9 @@ test("qualifies duplicate names and keeps Markdown punctuation literal", () => {
   assert.ok(table.includes("[**forjd/Notes**]"));
   assert.ok(table.includes("[**danjdewhurst/notes**]"));
   assert.ok(table.includes(String.raw`[**\_tools\_**](https://github.com/forjd/_tools_) | CLI - a \\\| b |`));
+});
+
+test("preserves backslashes in inline code paths", () => {
+  const description = "Reads `C:\\tools\\cfg` files";
+  assert.ok(renderProjects([repo("forjd/config", { description })]).includes(description));
 });
