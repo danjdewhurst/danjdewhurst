@@ -27,9 +27,9 @@ Most of my tools live under [**Forjd**](https://github.com/forjd). I work mainly
 | --- | --- |
 | [**story-skills**](https://github.com/danjdewhurst/story-skills) | Agent Skills for end-to-end story writing in markdown, packaged as Codex and Claude Code plugins. |
 | [**better-writing**](https://github.com/forjd/better-writing) | An agent skill for prose that sounds clear, specific, and human. |
-| [**openmp-rust-capi**](https://github.com/forjd/openmp-rust-capi) | Rust native component example for open.mp using the official C API, Zig cross-compilation, and an end-to-end server smoke test. |
 | [**agenthint**](https://github.com/forjd/agenthint) | Detect AI agent runtimes so CLIs can choose agent-friendly output |
 | [**pi-todo-md**](https://github.com/forjd/pi-todo-md) | Pi extension that gives the agent a structured tool for managing a repo-local TODO.md file. |
+| [**openmp-rust-capi**](https://github.com/forjd/openmp-rust-capi) | Rust native component example for open.mp using the official C API, Zig cross-compilation, and an end-to-end server smoke test. |
 | [**filmlook**](https://github.com/forjd/filmlook) | Rust film-emulation engine with a Tauri desktop app, deterministic CLI, and data-driven JSON recipes. |
 
 <!-- featured-projects:end -->
