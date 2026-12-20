@@ -17,7 +17,7 @@ git -C story-skills checkout --detach fb06e849cf18ebd4c734c58da29f6461f48723a7
 node story-skills/bin/story.js continuity profile/examples/last-orders
 ```
 
-The command exits with status 1. Look for this line, which also gives the file locations.
+The command exits with status 1. Look for a line that starts with the text below. The full line also lists both file locations.
 
 ```text
 error: chapters/chapter-08.md lists kit, who died in chapter-03; move posthumous appearances to mentions
