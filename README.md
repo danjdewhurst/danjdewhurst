@@ -12,6 +12,8 @@ If a character dies in chapter three and walks into a pub in chapter eight, I wa
 
 I built [**Story Skills**](https://github.com/danjdewhurst/story-skills) to plan and draft fiction in Markdown with Claude Code or Codex. The agent suggests what happens next. Code checks the story for continuity errors and flags loose ends, like a clue that never pays off.
 
+[See how to fix the pub scene](https://github.com/danjdewhurst/danjdewhurst/blob/main/examples/last-orders/README.md) in a two-chapter example.
+
 I used it to finish two stories. You can read both on GitHub.
 
 - [**The Cormorant Tide**](https://github.com/danjdewhurst/the-cormorant-tide) · A murder mystery set in a fictional Sussex harbour town.
