@@ -5,14 +5,24 @@ const README_PATH = new URL("../README.md", import.meta.url);
 const START = "<!-- featured-projects:start -->";
 const END = "<!-- featured-projects:end -->";
 const OWNERS = ["forjd", "danjdewhurst"];
-const MAX_PROJECTS = 6;
+const MAX_PROJECTS = 10;
 // Set entries are lowercased so that comparisons are case-insensitive.
 const lowercaseSet = (values) => new Set(values.map((value) => value.toLowerCase()));
 const EXCLUDED_REPOS = lowercaseSet(["danjdewhurst/danjdewhurst"]);
 // Repo names to skip for every owner, such as org profile and community health repos.
 const EXCLUDED_REPO_NAMES = lowercaseSet([".github"]);
-// Repos that always get a featured slot, ahead of the scored ordering.
-const PINNED_REPOS = lowercaseSet(["danjdewhurst/story-skills"]);
+const summaries = new Map([
+  ["danjdewhurst/story-skills", "Tools for planning stories and checking continuity in Markdown."],
+  ["forjd/better-writing", "A prose editing skill, now replaced by [Blue Pencil](https://github.com/danjdewhurst/blue-pencil)."],
+  ["forjd/agenthint", "Detects which AI agent is running a command so the CLI can adapt its output."],
+  ["danjdewhurst/blue-pencil", "An editing skill that preserves the writer’s voice."],
+  ["danjdewhurst/simwren", "A TypeScript engine for building browser games with AI agents."],
+  ["danjdewhurst/bugsweep", "Uses a laptop to check for radio signals from nearby devices."],
+  ["danjdewhurst/config-template", "Shared shell settings and AI agent instructions for macOS and Linux."],
+  ["forjd/licenses-cli", "Generates licence files from the command line."],
+  ["forjd/trending-repos", "Tracks how many days each project trends on GitHub."],
+  ["danjdewhurst/emberstead", "A two-player woodland survival game built with Simwren."],
+]);
 
 const token = process.env.GITHUB_TOKEN;
 
@@ -38,17 +48,12 @@ async function fetchRepos(owner) {
     ? `orgs/${owner}/repos?type=public&sort=updated&per_page=100`
     : `users/${owner}/repos?type=public&sort=updated&per_page=100`;
 
-  return github(path);
-}
-
-function repoScore(repo) {
-  const updatedAt = new Date(repo.updated_at).getTime();
-  const daysSinceUpdate = Math.max(1, (Date.now() - updatedAt) / 86_400_000);
-  const recencyScore = 100 / daysSinceUpdate;
-  const starScore = repo.stargazers_count * 5;
-  const orgBoost = repo.owner.login.toLowerCase() === "forjd" ? 25 : 0;
-
-  return orgBoost + recencyScore + starScore;
+  const repos = [];
+  for (let page = 1; ; page++) {
+    const batch = await github(`${path}&page=${page}`);
+    repos.push(...batch);
+    if (batch.length < 100) return repos;
+  }
 }
 
 function cleanDescription(description) {
@@ -61,14 +66,17 @@ function cleanDescription(description) {
 }
 
 export function renderProjects(repos) {
+  if (!repos.length) return "No projects updated in the past three months.";
+
   const rows = repos.map((repo) => {
     const duplicate = repos.some((other) =>
       other !== repo && other.name.toLowerCase() === repo.name.toLowerCase()
     );
     const label = (duplicate ? repo.full_name : repo.name).replace(/_/g, "\\_");
-    return `| [**${label}**](${repo.html_url}) | ${cleanDescription(repo.description)} |`;
+    const description = summaries.get(repo.full_name) ?? repo.description;
+    return `| [**${label}**](${repo.html_url}) | ${cleanDescription(description)} | ${repo.stargazers_count} |`;
   });
-  return ["| Project | What it does |", "| --- | --- |", ...rows].join("\n");
+  return ["| Project | What it does | Stars |", "| --- | --- | ---: |", ...rows].join("\n");
 }
 
 export function replaceFeaturedProjects(readme, projectsMarkdown) {
@@ -88,38 +96,27 @@ export function replaceFeaturedProjects(readme, projectsMarkdown) {
   ].join("");
 }
 
-export function selectFeaturedRepos(repos) {
-  const candidateRepos = repos
-    .filter((repo) => !repo.fork)
-    .filter((repo) => !repo.archived)
-    .filter((repo) => !repo.private)
+export function selectFeaturedRepos(repos, now = new Date()) {
+  // Clamp the day to the last day of the target month, e.g. 31 May to 28 February.
+  const cutoff = new Date(now);
+  cutoff.setUTCMonth(now.getUTCMonth() - 2, 0);
+  cutoff.setUTCDate(Math.min(now.getUTCDate(), cutoff.getUTCDate()));
+
+
+  return repos
+    .filter((repo) => !repo.fork && !repo.private && !repo.archived)
+    .filter((repo) => Date.parse(repo.pushed_at) > cutoff.getTime())
     .filter((repo) => !EXCLUDED_REPOS.has(repo.full_name.toLowerCase()))
     .filter((repo) => !EXCLUDED_REPO_NAMES.has(repo.name.toLowerCase()))
-    .filter((repo) => repo.description);
-
-  const isPinned = (repo) => PINNED_REPOS.has(repo.full_name.toLowerCase());
-
-  const pinnedRepos = candidateRepos.filter(isPinned);
-  const unpinnedRepos = candidateRepos.filter((repo) => !isPinned(repo));
-
-  const forjdRepos = unpinnedRepos
-    .filter((repo) => repo.owner.login.toLowerCase() === "forjd")
-    .sort((a, b) => repoScore(b) - repoScore(a));
-
-  const personalRepos = unpinnedRepos
-    .filter((repo) => repo.owner.login.toLowerCase() !== "forjd")
-    .sort((a, b) => repoScore(b) - repoScore(a));
-
-  return [...pinnedRepos, ...forjdRepos, ...personalRepos].slice(0, MAX_PROJECTS);
+    .filter((repo) => repo.license?.spdx_id && repo.license.spdx_id !== "NOASSERTION")
+    .sort((a, b) => b.stargazers_count - a.stargazers_count ||
+      a.full_name.localeCompare(b.full_name))
+    .slice(0, MAX_PROJECTS);
 }
 
 async function main() {
   const ownerRepos = await Promise.all(OWNERS.map(fetchRepos));
   const featuredRepos = selectFeaturedRepos(ownerRepos.flat());
-
-  if (featuredRepos.length === 0) {
-    throw new Error("No featured repositories found");
-  }
 
   const readme = await readFile(README_PATH, "utf8");
   const nextReadme = replaceFeaturedProjects(readme, renderProjects(featuredRepos));

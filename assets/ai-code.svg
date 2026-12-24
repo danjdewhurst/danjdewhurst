@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="240" viewBox="0 0 1200 240">
+  <title>From neural networks to code</title>
+  <defs>
+    <radialGradient id="sky" r="65%">
+      <stop stop-color="#274571"/>
+      <stop offset=".55" stop-color="#131e3a"/>
+      <stop offset="1" stop-color="#0a1022"/>
+    </radialGradient>
+    <linearGradient id="flow">
+      <stop stop-color="#b893ff"/>
+      <stop offset=".5" stop-color="#8ebeff"/>
+      <stop offset="1" stop-color="#56ffda"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.3" fill="#a9cfff" opacity=".23"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <g id="wave" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M170 120C310 -90 350 250 495 120"/>
+      <path d="M170 120C310 -50 350 220 495 120"/>
+      <path d="M170 120C310 -10 350 190 495 120"/>
+      <path d="M170 120C310 30 350 160 495 120"/>
+      <path d="M170 120C310 70 350 130 495 120"/>
+      <path d="M170 120C310 110 350 100 495 120"/>
+      <path d="M170 120C310 150 350 70 495 120"/>
+      <path d="M170 120C310 190 350 40 495 120"/>
+      <path d="M170 120C310 230 350 10 495 120"/>
+      <path d="M170 120C310 270 350 -20 495 120"/>
+      <path d="M170 120C310 310 350 -50 495 120"/>
+    </g>
+    <g id="symbol">
+      <path d="M554 69L503 120L554 171M646 69L697 120L646 171" fill="none" stroke="url(#flow)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+      <use xlink:href="#spark" transform="translate(600 120) scale(3.45)"/>
+      <use xlink:href="#spark" x="629" y="73"/>
+    </g>
+    <g id="code" stroke-linecap="round" stroke-width="7">
+      <path stroke="#bd96ff" d="M32 76h32m16 0h52m-70 44h64m16 0h10M32 164h24"/>
+      <path stroke="#749fff" d="M148 76h16M62 98h24m16 0h90m-24 22h26M62 142h88"/>
+      <path stroke="#ffacd7" d="M180 76h54m-26 22h48m-90 44h64"/>
+    </g>
+    <path id="spark" d="M0-14Q1 0 12 0Q1 1 0 14Q-1 1-12 0Q-1 0 0-14" fill="#e2ffff"/>
+  </defs>
+  <rect width="1200" height="240" fill="url(#sky)"/>
+  <rect width="1200" height="240" fill="url(#grid)"/>
+  <use xlink:href="#wave" color="#ae90ff" opacity=".8"/>
+  <use xlink:href="#wave" color="#57e5dd" transform="translate(1200 240) rotate(180)" opacity=".8"/>
+  <use xlink:href="#code" transform="translate(1015 0) scale(.63 1)"/>
+  <g fill="#171d3f" stroke="#bf9aff" stroke-width="2.5">
+    <path d="M32 64L109 36L170 120L109 204L32 176ZM32 64L170 120L32 176L109 36V204L32 64Z" fill="none" opacity=".65"/>
+    <circle cx="32" cy="64" r="7"/><circle cx="32" cy="176" r="7"/>
+    <circle cx="109" cy="36" r="9"/><circle cx="109" cy="204" r="9"/>
+    <circle cx="170" cy="120" r="13"/>
+  </g>
+  <circle cx="170" cy="120" r="6" fill="#ebcbff"/>
+  <use xlink:href="#spark" x="304" y="41"/>
+  <use xlink:href="#spark" x="414" y="193"/>
+  <use xlink:href="#spark" x="781" y="45"/>
+  <use xlink:href="#spark" x="898" y="195"/>
+  <use xlink:href="#symbol" filter="url(#glow)" opacity=".7"/>
+  <use xlink:href="#symbol"/>
+</svg>

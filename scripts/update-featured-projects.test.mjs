@@ -11,8 +11,9 @@ function repo(fullName, overrides = {}) {
     owner: { login: owner },
     description: `${name} description`,
     html_url: `https://github.com/${fullName}`,
-    updated_at: new Date().toISOString(),
+    license: { spdx_id: "MIT" },
     stargazers_count: 0,
+    pushed_at: new Date().toISOString(),
     fork: false,
     archived: false,
     private: false,
@@ -41,34 +42,54 @@ test("excludes the profile repo, in any case", () => {
   assert.deepEqual(names(selected), ["danjdewhurst/notes"]);
 });
 
-test("excludes forks, archived, private and undescribed repos", () => {
+test("excludes forks, private repos and unknown licences", () => {
   const selected = selectFeaturedRepos([
     repo("forjd/fork", { fork: true }),
-    repo("forjd/archived", { archived: true }),
     repo("forjd/private", { private: true }),
-    repo("forjd/blank", { description: null }),
-    repo("forjd/kept"),
+    repo("forjd/unlicensed", { license: null }),
+    repo("forjd/custom", { license: { spdx_id: "NOASSERTION" } }),
+    repo("forjd/kept", { description: null }),
   ]);
-
   assert.deepEqual(names(selected), ["forjd/kept"]);
 });
 
-test("puts pinned repos first, then forjd, then personal, capped at 6", () => {
+test("excludes archives and requires a push strictly within three calendar months", () => {
+  const now = new Date("2026-01-10T12:00:00Z");
   const selected = selectFeaturedRepos([
-    repo("danjdewhurst/personal", { stargazers_count: 100 }),
-    ...Array.from({ length: 6 }, (_, i) => repo(`forjd/tool-${i}`, { stargazers_count: 6 - i })),
-    repo("danjdewhurst/story-skills"),
-  ]);
+    repo("forjd/archived", { archived: true, pushed_at: now.toISOString() }),
+    repo("forjd/old", { pushed_at: "2025-10-09T12:00:00Z", updated_at: now.toISOString() }),
+    repo("forjd/boundary", { pushed_at: "2025-10-10T12:00:00Z" }),
+    repo("forjd/recent", { pushed_at: "2025-10-10T12:00:01Z" }),
+    repo("forjd/empty", { pushed_at: null }),
+  ], now);
+  assert.deepEqual(names(selected), ["forjd/recent"]);
+});
 
-  assert.equal(selected.length, 6);
-  assert.equal(selected[0].full_name, "danjdewhurst/story-skills");
-  assert.deepEqual(names(selected.slice(1)), [
-    "forjd/tool-0",
-    "forjd/tool-1",
-    "forjd/tool-2",
-    "forjd/tool-3",
-    "forjd/tool-4",
+test("clamps the cutoff to the last day of February in a leap year", () => {
+  const selected = selectFeaturedRepos([
+    repo("forjd/boundary", { pushed_at: "2024-02-29T12:00:00Z" }),
+    repo("forjd/recent", { pushed_at: "2024-02-29T12:00:01Z" }),
+  ], new Date("2024-05-31T12:00:00Z"));
+  assert.deepEqual(names(selected), ["forjd/recent"]);
+});
+
+test("clears the table when all projects age out", () => {
+  assert.equal(renderProjects([]), "No projects updated in the past three months.");
+});
+
+test("ranks both owners by stars, breaking ties by name", () => {
+  const selected = selectFeaturedRepos([
+    repo("danjdewhurst/story-skills"),
+    ...Array.from({ length: 8 }, (_, i) => repo(`forjd/tool-${i}`, { stargazers_count: 8 - i })),
+    repo("danjdewhurst/top", { stargazers_count: 9 }),
+    repo("danjdewhurst/b", { stargazers_count: 8 }),
+    repo("danjdewhurst/a", { stargazers_count: 8 }),
   ]);
+  assert.equal(selected.length, 10);
+  assert.deepEqual(names(selected.slice(0, 4)), [
+    "danjdewhurst/top", "danjdewhurst/a", "danjdewhurst/b", "forjd/tool-0",
+  ]);
+  assert.equal(selected.at(-1).name, "tool-6");
 });
 
 test("refreshes only the project table and keeps each description in one cell", () => {
@@ -80,9 +101,9 @@ test("refreshes only the project table and keeps each description in one cell", 
   assert.equal(updated, [
     start,
     "",
-    "| Project | What it does |",
-    "| --- | --- |",
-    "| [**tool**](https://github.com/forjd/tool) | CLI \\| GUI for photos |",
+    "| Project | What it does | Stars |",
+    "| --- | --- | ---: |",
+    "| [**tool**](https://github.com/forjd/tool) | CLI \\| GUI for photos | 0 |",
     "",
     end,
   ].join("\n"));
