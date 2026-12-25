@@ -22,7 +22,7 @@ My most-starred projects with a push in the past three months.
 
 | Project | What it does | Stars |
 | --- | --- | ---: |
-| [**story-skills**](https://github.com/danjdewhurst/story-skills) | Tools for planning stories and checking continuity in Markdown. | 580 |
+| [**story-skills**](https://github.com/danjdewhurst/story-skills) | Tools for planning stories and checking continuity in Markdown. | 585 |
 | [**better-writing**](https://github.com/forjd/better-writing) | A prose editing skill, now replaced by [Blue Pencil](https://github.com/danjdewhurst/blue-pencil). | 68 |
 | [**agenthint**](https://github.com/forjd/agenthint) | Detects which AI agent is running a command so the CLI can adapt its output. | 8 |
 | [**blue-pencil**](https://github.com/danjdewhurst/blue-pencil) | An editing skill that preserves the writer’s voice. | 5 |
